@@ -10,5 +10,13 @@ resource "aws_glue_partition_index" "glue_partition_indices" {
     index_name = each.value.partition_index.index_name
     keys       = each.value.partition_index.keys
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
